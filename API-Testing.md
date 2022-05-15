@@ -55,6 +55,7 @@ __Note:__ You can edit only your own comments. Repo admins can edit also other u
 - **Delete Existing Comment** (DELETE https://api.github.com/repos/{{user}}/{{repo}}/issues/comments/{{id}}). The HTTP response should have status 204 No Content and should hold empty body. In case of non-existing comment, the above request will return 404 Not Found. 
 
 __Note:__ You can delete only your own comments. Repo admins can delete also other user's comments. If you try to delete a comment without sufficient privileges, you will get 401 Unauthorized or 403 Forbidden.
+
 4. Write Postman Tests
 Write Postman tests for the requests from your GitHub Issues API collection.
 
