@@ -2,18 +2,18 @@ This document defines the practice and homework assignments for the "QA Automati
 # Test GitHub Issues API
 https://api.github.com
 
-**GET endpoints** – respond with a JSON object as result.
-    - GET /repos/{user}/{repo}/issues – returns the issues in given GitHub repo.
-    - GET /repos/{user}/{repo}/issues/{num} – returns the specified issue.
-    - GET /repos/{user}/{repo}/issues/{num}/comments – returns the comments for an issue.
-    - GET /repos/{user}/{repo}/issues/comments/{id} – returns the specified comment.
+**GET endpoints** – response with a JSON object as result.
+- GET /repos/{user}/{repo}/issues – returns the issues in given GitHub repo.
+- GET /repos/{user}/{repo}/issues/{num} – returns the specified issue.
+- GET /repos/{user}/{repo}/issues/{num}/comments – returns the comments for an issue.
+- GET /repos/{user}/{repo}/issues/comments/{id} – returns the specified comment.
 
 **POST / PATCH / DELETE endpoints** – all of them need authentication.
-    - POST /repos/{user}/{repo}/issues – creates a new issue.
-    - PATCH /repos/{user}/{repo}/issues/{num} – modifies the specified issue.
-    - POST /repos/{user}/{repo}/issues/{num}/comments – creates a new comments for certain issue.
-    - PATCH /repos/{user}/{repo}/issues/comments/{id} – modifies existing comment.
-    - DELETE /repos/{user}/{repo}/issues/comments/{id} – deletes existing comment.
+- POST /repos/{user}/{repo}/issues – creates a new issue.
+- PATCH /repos/{user}/{repo}/issues/{num} – modifies the specified issue.
+- POST /repos/{user}/{repo}/issues/{num}/comments – creates a new comments for certain issue.
+- PATCH /repos/{user}/{repo}/issues/comments/{id} – modifies existing comment.
+- DELETE /repos/{user}/{repo}/issues/comments/{id} – deletes existing comment.
 ## Authentication in GitHub API
 Some GitHub API endpoints require authentication. In Postman, you can use Basic authentication, using your GitHub username + a password (token) created from the "Personal Access Tokens" section in the GitHub user profile setting.
  
