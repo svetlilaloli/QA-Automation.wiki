@@ -1,9 +1,6 @@
 This document defines the practice and homework assignments for the "QA Automation" Course @ SoftUni.
-1. The Project for Testing: GitHub Issues API<be>
-**GitHub Issues** is a popular issue tracking software, coming with all GitHub repositories. It is available for free, after a free registration in GitHub. 
-2. API Endpoints for GitHub Issues
-
-GitHub Issues provides the standard RESTful **API endpoints**, which can be accessed with Postman HTTP client from https://api.github.com:
+## Test GitHub Issues API<br>
+https://api.github.com
 - **GET endpoints** – respond with JSON object as result.
     - GET /repos/{user}/{repo}/issues – returns the issues in given GitHub repo.
     - GET /repos/{user}/{repo}/issues/{num} – returns the specified issue.
@@ -21,28 +18,41 @@ _Note:_ In GitHub API some requests (mostly retrieval requests) identify the res
 Some GitHub API endpoints need authentication. In Postman, you can use Basic authentication, using your GitHub username + a password (token) created from the "Personal Access Tokens" section in the GitHub user profile setting.
  
 Once, a personal access token is created in GitHub, it can be used from Postman by adding a "Basic authentication" header for the HTTP request. 
-
-3. Create Postman Collection of Requests
-
-The Postman collection should hold all HTTP requests for the GitHub API, related to issues and issue comments. The Postman collection may be structured in folders and the requests should have appropriate names.
-
-- **Retrieve All Issues from Repo** (GET https://api.github.com/repos/{{user}}/{{repo}}/issues). 
+### Create Postman Collection of Requests
+1. Test "All Issues" GET Request  
+- Assert that the returned status code is "200 OK".
+- Assert that the returned "Content-Type" is "application/json; charset=utf-8".
+- Assert that the HTTP body holds a JSON array of issues, and each issue is an object, holding id (number) and title (string).
 
 _Note:_ The issues in this repo could be thousands and returning all of them will be too slow and the response will be huge. To optimize the speed, the GitHub API uses paging. By default, the above request will return the most recent 30 issues. You can request the others by using a request parameter "page":
-- **Retrieve Issue by Number** (GET https://api.github.com/repos/{{user}}/{{repo}}/issues/1). 
+2. Test "Get Issue by Number" GET Request 
+- GET request for valid issue.
+    - The request should return 200 OK + the requested issue as JSON object.
+    - Assert that the returned data is a JSON object, with "id" and "number" properties, which hold integers.
+- GET request for invalid issue (e. g. #63163341265), which should return status code 404 Not Found.
 
 _Note:_ "issue number" (in this example 1) and "issue id" are different identifiers of the same issue. The issue id is a global unique issue identifier in the GitHub issues database. The issue number is a local identifier within the current project's issue tracker.
+3. Test "Create Issue" POST Request
+- POST request with valid auth data and valid JSON body.
+    - The request should return status code 201 Created + the new issue as a JSON object.
+    - Assert that the returned data is a JSON object, with "id" and "number" properties, which hold integers.
+    - Assert that the posted issue data (e. g. the issue title) is the same as the returned issue data.
+- Unauthenticated POST request (without the "Authorization" header) should return 404 Not Found.
+- Invalid POST request body (when the "title" is missing) should return an error status code 422 Unprocessable Entity.
+4. Test "Edit Existing Issue" PATCH Request
+- PATCH request with valid auth data and valid JSON body (e. g. holding a new title):
+    - The request should return 200 ОК + the modified issue as a JSON object.
+    - Assert that the returned data is a JSON object, with "id" and "number" properties, which are integers.
+    - Assert that the issue data from the request is the same as the issue data returned by the response (e. g. assert that the new title is correctly assigned to the existing issue).
+- Patching an invalid issue (with a non-existing ID) should return 404 Not Found.
+- Unauthenticated PATCH request (without the "Authorization" header) should return 401 Unauthorized.
+5. Run the Postman Tests with the Collection Runner
+6. Run the Postman Tests from the Console
+Export the Postman collection and the environment. <br>
+Install node.js<br>
+Install newman<br>
+> newman run [collection_name.json] -e [environment_name.json] -d [external_data] -r [prefered_reporter]
 
-If you try to retrieve a non-existing issue from the GitHub API (for example issue #0), you will get 404 Not Found.
-- **Create a New Issue** (POST https://api.github.com/repos/{{user}}/{{repo}}/issues). 
-In case of success, the HTTP response should have status 201 Created and should hold in the response body a JSON object, holding the number of the new issue, together with other issue details. In case you don't provide valid authentication for the GitHub API for the HTTP request, you will get an error response: 401 Unauthorized or 404 Not Found.
-Sometimes GitHub returns 404 Not Found when you request a resource without proper authentication instead of the correct HTTP status code. This is semantically incorrect, but GitHub returns this to avoid "information disclosure". Be warned that if you get 404 Not Found from GitHub, this may mean "Unauthorized access".
-- **Edit Existing Issue** (PATCH https://api.github.com/repos/{{user}}/{{repo}}/issues/10). On success, the HTTP response should have status 200 OK and should hold the edited issue as response body. 
-
-__Note:__ You can edit only your own issues. Repo admins can edit also other user's issues. If you try to edit an issue without sufficient privileges, you will get 403 Forbidden. 
-- **Close Existing Issue** (PATCH https://api.github.com/repos/{{user}}/{{repo}}/issues/15). The HTTP response should have status 200 OK and should hold the edited issue as a response body. 
-
-__Note:__ You can edit / close only your own issues. Repo admins can edit or close user's issues. If you try to close an issue without sufficient privileges, you will get 403 Forbidden.
 - **Retrieve All Labels for Issue** (GET https://api.github.com/repos/{{user}}/{{repo}}/issues/13/labels). The HTTP response should have status 200 OK and should hold the issue labels as response body in JSON format (array of labels). In case of no labels available for the specified issue, the HTTP response body will hold and empty JSON array: [].
 - **Create a Comment for Issue** (POST https://api.github.com/repos/{{user}}/{{repo}}/issues/1/comments). The HTTP response should have status 201 Created and should hold the new comment as response body in JSON format. If you try to create a comment in a repo, where you don't have sufficient privileges, you will get 403 Forbidden.
 - **Retrieve All Comments for Issue** (GET https://api.github.com/repos/{{user}}/{{repo}}/issues/10/comments). The HTTP response should have status 200 OK and should hold the issue comments as response body in JSON format (array of comments). In case of no comments available for the specified issue, the HTTP response body will hold and empty JSON array. 
@@ -60,3 +70,4 @@ __Note:__ You can delete only your own comments. Repo admins can delete also oth
 Write Postman tests for the requests from your GitHub Issues API collection.
 
 Postman allows writing simple automated tests in JavaScript for each type of HTTP requests. The test itself is a JavaScript code, which uses the **pm** object in Postman. Postman HTTP request-level tests are based on the Chai assertion library (https://chaijs.com) and use the BDD (behavior-driven development) syntax of assertion. 
+
