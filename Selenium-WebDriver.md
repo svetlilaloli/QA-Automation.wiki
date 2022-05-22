@@ -50,7 +50,7 @@ Your task is to write automated UI tests to cover the following test scenarios:
 - Submit the form
 - Ensure your Url is listed by finding all elements by link text. Use your uniquely generated URL as link text. 
 - Assert the matching elements are exactly 1.
-3. Test "Visits"
+### Test "Visits"
 To test the "visits" functionality, you should implement two automated tests:
 - Visit an existing short URL and ensure that the visits' counter increases.
 - Visit non-existing short URL and ensure an error is displayed.
