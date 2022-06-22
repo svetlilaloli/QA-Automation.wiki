@@ -23,13 +23,14 @@ The app does not have persistent database storage, so you can reset it with a si
     - Post a JSON object in the request body, e. g.
 ```
 {
-    "firstName":"Marie", <br>
-    "lastName":"Curie", <br>
-    "email":"marie67@gmail.com", <br>
-    "phone":"+1 800 200 300", <br>
-    "comments":"Old friend" <br>
+    "firstName":"Marie",
+    "lastName":"Curie",
+    "email":"marie67@gmail.com",
+    "phone":"+1 800 200 300",
+    "comments":"Old friend"
 }
 ```
+    
     - Fields firstName, lastName, and phone are mandatory
 - DELETE /api/contacts/:id – delete a contact by id
 
