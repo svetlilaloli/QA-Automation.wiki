@@ -29,8 +29,8 @@ The app does not have persistent database storage, so you can reset it with a si
     "phone":"+1 800 200 300",
     "comments":"Old friend"
 }
-    
-    - Fields firstName, lastName, and phone are mandatory
+```    
+Fields firstName, lastName, and phone are mandatory
 - DELETE /api/contacts/:id – delete a contact by id
 
 ## 1. ContactBook RESTful API: Automated API Tests 
