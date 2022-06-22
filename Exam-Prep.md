@@ -21,15 +21,13 @@ The app does not have persistent database storage, so you can reset it with a si
 - GET /api/contacts/search/:keyword – find contact by keyword
 - POST /api/contacts – create a new contact
     - Post a JSON object in the request body, e. g.
-`
-{
-    "firstName":"Marie", 
-    "lastName":"Curie", 
-    "email":"marie67@gmail.com", 
-    "phone":"+1 800 200 300", 
-    "comments":"Old friend"
-}
-`
+`{`
+    `"firstName":"Marie", `
+    `"lastName":"Curie", `
+    `"email":"marie67@gmail.com", `
+    `"phone":"+1 800 200 300", `
+    `"comments":"Old friend"`
+`}`
     - Fields firstName, lastName, and phone are mandatory
 - DELETE /api/contacts/:id – delete a contact by id
 
